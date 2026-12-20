@@ -95,6 +95,7 @@
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
+      color: var(--text);
     }
     @media print {
       body { background: #fff; padding: 0; }
@@ -126,7 +127,6 @@
   </div>
 
   <script>
-    // الصق هنا رابط CSV المنشور لتبويب public_verify من Google Sheets
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRuOOIP6eFCotae6aexB0tNaO6FwQpi5MC0tkXUzAyGPTHgRUcQhs_QVZN4sQEx0KTCeCT10MLuDVJM/pub?gid=0&single=true&output=csv";
 
     const form = document.getElementById("verifyForm");
@@ -209,14 +209,17 @@
         }
 
         const record = Object.fromEntries(headers.map((h, i) => [h, match[i] || ""]));
+        const certId = record["رقم الشهادة"] || match[0] || "";
+        const fullName = record["الاسم الكامل"] || match[1] || "";
+        const courseName = record["اسم الدورة"] || match[2] || "";
+        const issueDate = record["تاريخ الإصدار"] || record["التاريخ"] || match[4] || match[3] || "";
         const statusVal = record["الحالة"] || record["Status"] || "سارية";
 
         const fields = [
-          ["رقم الشهادة", record["رقم الشهادة"] || match[0]],
-          ["الاسم الكامل", record["الاسم الكامل"] || match[1]],
-          ["اسم الدورة", record["اسم الدورة"] || match[2]],
-          ["الجهة / المدرسة", record["الجهة/المدرسة"] || record["الجهة"] || match[3]],
-          ["تاريخ الإصدار", record["تاريخ الإصدار"] || match[4]],
+          ["رقم الشهادة", certId],
+          ["الاسم الكامل", fullName],
+          ["اسم الدورة", courseName],
+          ["تاريخ الإصدار", issueDate],
           ["الحالة", statusVal]
         ];
 
