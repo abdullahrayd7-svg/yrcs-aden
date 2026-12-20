@@ -4,24 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>جمعية الهلال الأحمر اليمني – فرع عدن | البوابة الإلكترونية</title>
-    <!-- تحميل Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- تحميل خطوط Google Fonts العربية والإنجليزية -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src=https://cdn.tailwindcss.com></script>
+    <link rel="preconnect" href=https://fonts.googleapis.com>
+    <link rel="preconnect" href=https://fonts.gstatic.com crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        yrcs: {
-                            red: '#ED1B24',
-                            dark: '#B71C1C',
-                            light: '#FEF2F2',
-                            slate: '#1E293B',
-                            charcoal: '#212121'
+        Tailwind.config = {
+            Theme: {
+                Extend: {
+                    Colors: {
+                        Yrcs: {
+                            Red: '#ED1B24',
+                            Dark: '#B71C1C',
+                            Light: '#FEF2F2',
+                            Slate: '#1E293B',
+                            Charcoal: '#212121'
                         }
                     },
                     fontFamily: {
@@ -33,13 +31,13 @@
     </script>
 
     <style>
-        body {
-            font-family: 'Cairo', 'Tajawal', 'Plus Jakarta Sans', sans-serif;
-            color: #212121;
-            background-color: #FFFFFF;
+        Body {
+            Font-family: 'Cairo', 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+            Color: #212121;
+            Background-color: #FFFFFF;
         }
-        html[lang="en"] body {
-            font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+        Html[lang="en"] body {
+            Font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
         }
         @keyframes pulse-ring {
             0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(237, 27, 36, 0.65); }
@@ -47,34 +45,23 @@
             100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(237, 27, 36, 0); }
         }
         .emergency-pulse {
-            animation: pulse-ring 2.2s infinite;
+            Animation: pulse-ring 2.2s infinite;
         }
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F3F4F6;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #ED1B24;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #B71C1C;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F3F4F6; }
+        ::-webkit-scrollbar-thumb { background: #ED1B24; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B71C1C; }
     </style>
 </head>
 <body class="bg-white text-yrcs-charcoal antialiased selection:bg-yrcs-red selection:text-white">
 
-    <!-- 1. شريط التنقل العلوي (Sticky Header) -->
+    <!—1. شريط التنقل العلوي (
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20 gap-3">
-
-                <!-- شعار الهلال الأحمر SVG واسم الفرع -->
                 <a href="#home" class="flex items-center gap-3 group focus:outline-none shrink-0">
                     <div class="w-12 h-12 rounded-2xl bg-yrcs-light border border-red-200 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                        <svg class="w-8 h-8" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار الهلال الأحمر اليمني">
+                        <svg class="w-8 h-8" viewBox="0 0 100 100" fill="none" xmlns=http://www.w3.org/2000/svg role="img" aria-label="شعار الهلال الأحمر اليمني">
                             <path d="M63 14C41.4609 14 24 31.4609 24 53C24 74.5391 41.4609 92 63 92C70.1 92 76.75 90.1 82.45 86.75C68.25 84.05 57.5 71.55 57.5 56.5C57.5 41.45 68.25 28.95 82.45 26.25C76.75 22.9 70.1 14 63 14Z" fill="#ED1B24"/>
                         </svg>
                     </div>
@@ -84,7 +71,6 @@
                     </div>
                 </a>
 
-                <!-- روابط التنقل لسطح المكتب -->
                 <nav class="hidden lg:flex items-center gap-5 text-sm font-bold text-yrcs-slate">
                     <a href="#about" data-i18n="navAbout" class="hover:text-yrcs-red transition-colors py-2">من نحن</a>
                     <a href="#programs" data-i18n="navPrograms" class="hover:text-yrcs-red transition-colors py-2">البرامج والخدمات</a>
@@ -93,21 +79,12 @@
                     <a href="#contact" data-i18n="navContact" class="hover:text-yrcs-red transition-colors py-2">تواصل معنا</a>
                 </nav>
 
-                <!-- أزرار الإجراءات السريعة: تبديل اللغة + الطوارئ + قائمة الجوال -->
                 <div class="flex items-center gap-2">
-                    <!-- زر تبديل اللغة AR / EN -->
                     <button type="button" id="lang-toggle-btn" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-gray-200 hover:border-yrcs-red text-yrcs-slate hover:text-yrcs-red text-xs sm:text-sm font-extrabold transition-colors cursor-pointer" aria-label="Switch Language">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
-                        </svg>
                         <span id="lang-toggle-label">EN</span>
                     </button>
 
-                    <!-- زر الطوارئ السريع -->
                     <button type="button" onclick="openEmergencyModal()" class="emergency-pulse inline-flex items-center gap-1.5 bg-yrcs-red hover:bg-yrcs-dark text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-md transition-all cursor-pointer">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                        </svg>
                         <span data-i18n="emergencyBtn">طوارئ وإسعاف</span>
                     </button>
 
@@ -123,7 +100,6 @@
             </div>
         </div>
 
-        <!-- القائمة المنسدلة للهواتف -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
             <a href="#about" data-i18n="navAbout" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-bold text-yrcs-slate hover:bg-yrcs-light hover:text-yrcs-red">من نحن</a>
             <a href="#programs" data-i18n="navPrograms" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-bold text-yrcs-slate hover:bg-yrcs-light hover:text-yrcs-red">البرامج والخدمات</a>
@@ -133,7 +109,7 @@
         </div>
     </header>
 
-    <!-- 2. قسم الترويسة الرئيسي (Hero Section) -->
+    <!—2. قسم الترويسة الرئيسي (
     <section id="home" class="relative overflow-hidden bg-gradient-to-b from-yrcs-light/80 via-white to-white pt-10 pb-16 sm:pt-16 sm:pb-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-4xl mx-auto">
@@ -153,77 +129,41 @@
                     نعمل على مدار الساعة في محافظة عدن لتقديم خدمات الإسعاف والطوارئ، الرعاية الصحية الأولية، الإغاثة الإنسانية، وتأهيل المتطوعين وفق المبادئ الأساسية للحركة الدولية.
                 </p>
 
-                <!-- أزرار الدعوة لاتخاذ إجراء -->
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
                     <a href="#volunteering" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yrcs-red hover:bg-yrcs-dark text-white font-bold text-base px-8 py-4 rounded-2xl shadow-lg shadow-red-600/20 transition-all hover:-translate-y-0.5">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
-                        </svg>
                         <span data-i18n="heroCtaVol">سجّل كمتطوع الآن</span>
                     </a>
                     <a href="#reports" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-yrcs-slate border-2 border-gray-200 hover:border-yrcs-red font-bold text-base px-8 py-4 rounded-2xl transition-all">
                         <span data-i18n="heroCtaVerify">التحقق من الشهادات</span>
-                        <svg class="w-5 h-5 text-yrcs-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
                     </a>
                 </div>
             </div>
 
-            <!-- بطاقات معلومات سريعة (4 بطاقات متوازنة) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-7xl mx-auto">
-                <!-- المقر الرئيسي -->
-                <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
-                    <div class="w-11 h-11 rounded-xl bg-yrcs-light text-yrcs-red flex items-center justify-center mb-3.5">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        </svg>
-                    </div>
+                <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
                     <h2 data-i18n="cardHqTitle" class="text-sm font-extrabold text-yrcs-slate mb-1">المقر الرئيسي</h2>
                     <p data-i18n="cardHqText" class="text-sm text-gray-600 leading-relaxed">مديرية خور مكسر – محافظة عدن</p>
                 </div>
-
-                <!-- ساعات العمل الإداري -->
-                <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
-                    <div class="w-11 h-11 rounded-xl bg-yrcs-light text-yrcs-red flex items-center justify-center mb-3.5">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                    </div>
+                <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
                     <h2 data-i18n="cardHoursTitle" class="text-sm font-extrabold text-yrcs-slate mb-1">ساعات العمل الإداري</h2>
                     <p data-i18n="cardHoursText" class="text-sm text-gray-600 leading-relaxed">الأحد إلى الخميس<br><strong class="text-yrcs-slate">8:00 ص – 2:00 ظ</strong></p>
                 </div>
-
-                <!-- فرق الطوارئ والإسعاف -->
-                <div class="bg-white rounded-2xl p-5 border border-red-200 shadow-sm hover:shadow-md transition-shadow">
-                    <div class="w-11 h-11 rounded-xl bg-yrcs-light text-yrcs-red flex items-center justify-center mb-3.5">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
-                    </div>
+                <div class="bg-white rounded-2xl p-5 border border-red-200 shadow-sm">
                     <h2 data-i18n="cardEmergTitle" class="text-sm font-extrabold text-yrcs-slate mb-1">فرق الطوارئ والإسعاف</h2>
                     <p data-i18n="cardEmergText" class="text-sm text-yrcs-red font-bold leading-relaxed">على مدار 24 ساعة</p>
                 </div>
-
-                <!-- رقم العمليات والطوارئ (مجهز للاتصال المباشر tel: بمجرد وضع الرقم) -->
-                <a id="hero-emergency-link" href="#emergency-settings" onclick="handleEmergencyCallClick(event)" class="block bg-yrcs-slate hover:bg-slate-800 text-white rounded-2xl p-5 shadow-sm hover:shadow-md transition-all group">
-                    <div class="flex items-center justify-between mb-3.5">
-                        <div class="w-11 h-11 rounded-xl bg-white/10 text-red-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                            </svg>
-                        </div>
-                        <span id="call-badge-status" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300">اتصال مباشر</span>
+                <button type="button" onclick="openEmergencyModal()" class="text-right bg-yrcs-slate hover:bg-slate-800 text-white rounded-2xl p-5 shadow-sm transition-all cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 data-i18n="cardOpsTitle" class="text-sm font-extrabold text-white">رقم العمليات والطوارئ</h2>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300">24/7</span>
                     </div>
-                    <h2 data-i18n="cardOpsTitle" class="text-sm font-extrabold text-white mb-1">رقم العمليات والطوارئ</h2>
-                    <p id="hero-emergency-number-display" class="text-xs sm:text-sm text-amber-300 font-bold leading-relaxed" dir="ltr">[يُضاف رقم العمليات الرسمي للفرع]</p>
-                </a>
+                    <p class="text-xs sm:text-sm text-amber-300 font-bold" dir="ltr">YRCS Aden Dispatch</p>
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- 3. قسم "من نحن" والمبادئ السبعة الأساسية التفاعلية -->
+    <!—3. من نحن والمبادئ السبعة (
     <section id="about" class="py-16 sm:py-24 bg-gray-50 border-y border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mx-auto text-center mb-12">
@@ -234,18 +174,12 @@
                 </div>
             </div>
 
-            <!-- عرض تفاعلي للمبادئ السبعة عند النقر أو التمرير -->
             <div class="max-w-5xl mx-auto">
                 <div class="text-center mb-6">
                     <h3 data-i18n="principlesTitle" class="text-xl sm:text-2xl font-extrabold text-yrcs-slate">المبادئ السبعة الأساسية للحركة الدولية</h3>
-                    <p data-i18n="principlesHint" class="text-xs sm:text-sm text-gray-500 mt-1">مرّر المؤشر أو انقر على أي مبدأ لاستعراض وصفه الموجز</p>
                 </div>
-
-                <div id="principles-tabs" class="flex flex-wrap justify-center gap-2.5 mb-6">
-                    <!-- يتم إنشاؤها عبر JavaScript -->
-                </div>
-
-                <div id="principle-detail-box" class="bg-white rounded-2xl p-6 sm:p-8 border-s-4 border-yrcs-red shadow-md transition-all">
+                <div id="principles-tabs" class="flex flex-wrap justify-center gap-2.5 mb-6"></div>
+                <div id="principle-detail-box" class="bg-white rounded-2xl p-6 sm:p-8 border-s-4 border-yrcs-red shadow-md">
                     <div class="flex items-center gap-3 mb-3">
                         <span id="principle-badge" class="w-9 h-9 rounded-xl bg-yrcs-red text-white font-extrabold flex items-center justify-center text-sm">1</span>
                         <h4 id="principle-heading" class="text-xl font-black text-yrcs-slate">الإنسانية</h4>
@@ -256,1042 +190,104 @@
         </div>
     </section>
 
-    <!-- 4. قسم "برامجنا وخدماتنا" (البرامج الأربعة) -->
+    <!—4. البرامج والخدمات (
     <section id="programs" class="py-16 sm:py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-14">
                 <span data-i18n="progSub" class="text-yrcs-red font-bold text-sm">مجالات العمل الإنساني في عدن</span>
                 <h2 data-i18n="progTitle" class="text-3xl sm:text-4xl font-black text-yrcs-slate mt-1.5 mb-4">برامجنا وخدماتنا</h2>
-                <p data-i18n="progDesc" class="text-gray-600 text-base sm:text-lg">
-                    نقدم خدماتنا الإنسانية والصحية والميدانية عبر أربعة برامج رئيسية تلبي احتياجات المجتمع في محافظة عدن:
-                </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                <!-- 1 (تم إصلاح تكرار الكلاسات هنا والاكتفاء بـ w-12 h-12) -->
-                <article class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-yrcs-red shadow-sm hover:shadow-lg transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-yrcs-light text-yrcs-red flex items-center justify-center mb-5">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="p1Title" class="text-xl font-extrabold text-yrcs-slate mb-2.5">1. خدمات الإسعاف والطوارئ والاستجابة للكوارث</h3>
-                    <p data-i18n="p1Desc" class="text-gray-600 text-sm sm:text-base leading-relaxed">
-                        تشغيل سيارات الإسعاف لنقل الحالات الطارئة والحرجة على مدار الساعة، والتدخل السريع في الحوادث والكوارث والأزمات الإنسانية بالتنسيق مع الجهات المعنية والشركاء.
-                    </p>
+                <article class="bg-white rounded-2xl p-7 border border-gray-200 shadow-sm">
+                    <h3 class="text-xl font-extrabold text-yrcs-slate mb-2">الإسعاف والطوارئ</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">فرق إسعاف واستجابة ميدانية تعمل على مدار الساعة للتعامل مع الحوادث والحالات الطارئة في مديريات عدن.</p>
                 </article>
-
-                <!-- 2 -->
-                <article class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-yrcs-red shadow-sm hover:shadow-lg transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-yrcs-light text-yrcs-red flex items-center justify-center mb-5">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="p2Title" class="text-xl font-extrabold text-yrcs-slate mb-2.5">2. الرعاية الصحية الأولية والصحة المجتمعية</h3>
-                    <p data-i18n="p2Desc" class="text-gray-600 text-sm sm:text-base leading-relaxed">
-                        تقديم الخدمات الطبية والعلاجية ورعاية الأمومة والطفولة في المراكز الصحية التابعة للفرع، وتنفيذ حملات التوعية الصحية والوقائية للحد من الأوبئة والأمراض المعدية.
-                    </p>
+                <article class="bg-white rounded-2xl p-7 border border-gray-200 shadow-sm">
+                    <h3 class="text-xl font-extrabold text-yrcs-slate mb-2">الصحة المجتمعية والرعاية الأولية</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">خدمات التوعية الصحية، الدعم النفسي الأولي، والأنشطة الوقائية المجتمعية.</p>
                 </article>
-
-                <!-- 3 -->
-                <article class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-yrcs-red shadow-sm hover:shadow-lg transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-yrcs-light text-yrcs-red flex items-center justify-center mb-5">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="p3Title" class="text-xl font-extrabold text-yrcs-slate mb-2.5">3. الإغاثة والدعم الإنساني</h3>
-                    <p data-i18n="p3Desc" class="text-gray-600 text-sm sm:text-base leading-relaxed">
-                        تقييم الاحتياجات الميدانية وتوزيع المساعدات الإغاثية والغذائية والإيوائية للفئات الأكثر ضعفاً والنازحين والمتضررين وفق مبادئ الحياد والشفافية.
-                    </p>
+                <article class="bg-white rounded-2xl p-7 border border-gray-200 shadow-sm">
+                    <h3 class="text-xl font-extrabold text-yrcs-slate mb-2">الإغاثة والاستجابة للكوارث</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">تقييم الاحتياجات وتنسيق الدعم الإنساني للأسر المتضررة وفق المعايير المعتمدة.</p>
                 </article>
-
-                <!-- 4 -->
-                <article class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-yrcs-red shadow-sm hover:shadow-lg transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-yrcs-light text-yrcs-red flex items-center justify-center mb-5">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="p4Title" class="text-xl font-extrabold text-yrcs-slate mb-2.5">4. نشر القانون الدولي الإنساني والمبادئ الأساسية</h3>
-                    <p data-i18n="p4Desc" class="text-gray-600 text-sm sm:text-base leading-relaxed">
-                        تعزيز الوعي بالقيم الإنسانية ومبادئ الحركة الدولية، والتعريف بقواعد القانون الدولي الإنساني وحماية المدنيين والعاملين في المجال الصحي والإنساني.
-                    </p>
+                <article class="bg-white rounded-2xl p-7 border border-gray-200 shadow-sm">
+                    <h3 class="text-xl font-extrabold text-yrcs-slate mb-2">التدريب وبناء القدرات</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">تأهيل الكوادر والمتطوعين والمجتمع في الإسعافات الأولية والجاهزية للطوارئ.</p>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- 5. قسم "التدريب والتطوع" واستمارة التسجيل المربوطة بـ Google Sheets -->
-    <section id="volunteering" class="py-16 sm:py-24 bg-gray-50 border-t border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-
-                <!-- العمود الأيمن: الشروط والدورات -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div>
-                        <span data-i18n="volSub" class="text-yrcs-red font-bold text-sm">المشاركة المجتمعية وبناء القدرات</span>
-                        <h2 data-i18n="volTitle" class="text-3xl sm:text-4xl font-black text-yrcs-slate mt-1.5 mb-3">التدريب والتطوع</h2>
-                        <p data-i18n="volDesc" class="text-gray-600 text-sm sm:text-base leading-relaxed">
-                            يُعدّ المتطوعون الركيزة الأساسية لعمل الهلال الأحمر اليمني في عدن، حيث يسهمون في الاستجابة المجتمعية ونشر الوعي الصحي والمهارات الإسعافية.
-                        </p>
-                    </div>
-
-                    <!-- شروط الانضمام -->
-                    <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
-                        <h3 data-i18n="volReqTitle" class="text-lg font-extrabold text-yrcs-slate mb-3.5">شروط الانضمام كمتطوع</h3>
-                        <ul class="space-y-2.5 text-sm text-gray-700">
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-5 h-5 rounded-full bg-yrcs-light text-yrcs-red font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
-                                <span data-i18n="volReq1">ألا يقل العمر عن <strong>18 عاماً</strong>.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-5 h-5 rounded-full bg-yrcs-light text-yrcs-red font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
-                                <span data-i18n="volReq2">الالتزام بمبادئ الحركة الدولية للصليب الأحمر والهلال الأحمر.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-5 h-5 rounded-full bg-yrcs-light text-yrcs-red font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
-                                <span data-i18n="volReq3">الاستعداد للمشاركة في الأنشطة الميدانية والتدريبية.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- أبرز الدورات التدريبية -->
-                    <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-3.5">
-                        <h3 data-i18n="volCoursesTitle" class="text-lg font-extrabold text-yrcs-slate">أبرز الدورات التدريبية</h3>
-                        <div class="p-4 rounded-xl bg-yrcs-light/60 border border-red-100">
-                            <h4 data-i18n="c1Title" class="font-bold text-yrcs-slate text-sm sm:text-base">دورة الإسعافات الأولية الأساسية (Basic First Aid)</h4>
-                            <p data-i18n="c1Desc" class="text-xs sm:text-sm text-gray-600 mt-1">تدريب عملي على الإنعاش القلبي الرئوي والتعامل الأولي مع الإصابات والحالات الطارئة.</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
-                            <h4 data-i18n="c2Title" class="font-bold text-yrcs-slate text-sm sm:text-base">إدارة الكوارث والاستجابة للطوارئ</h4>
-                            <p data-i18n="c2Desc" class="text-xs sm:text-sm text-gray-600 mt-1">تأهيل المتطوعين وفرق التدخل على خطط الاستجابة والتنسيق الميداني أثناء الأزمات والكوارث.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- العمود الأيسر: استمارة التسجيل التفاعلية -->
-                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-lg">
-                    <div class="border-b border-gray-100 pb-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <h3 data-i18n="formVolTitle" class="text-xl sm:text-2xl font-extrabold text-yrcs-slate">استمارة تسجيل التطوع والدورات التدريبية</h3>
-                            <p data-i18n="formReqHint" class="text-xs sm:text-sm text-gray-500 mt-1">الحقول المميزة بعلامة (<span class="text-yrcs-red font-bold">*</span>) إلزامية.</p>
-                        </div>
-                        <span id="sheets-sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shrink-0">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            <span data-i18n="sheetsReadyBadge">جاهز للربط مع Google Sheets</span>
-                        </span>
-                    </div>
-
-                    <form id="volunteer-form" onsubmit="handleVolunteerSubmit(event)" class="space-y-4">
-                        <!-- الاسم الرباعي بالعربية -->
-                        <div>
-                            <label for="vol-name-ar" class="block text-sm font-bold text-yrcs-slate mb-1.5"><span data-i18n="lblNameAr">الاسم الرباعي الكامل (باللغة العربية)</span> <span class="text-yrcs-red">*</span></label>
-                            <input type="text" id="vol-name-ar" name="name_ar" required placeholder="أدخل الاسم الرباعي كاملاً" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yrcs-red focus:ring-2 focus:ring-red-100 outline-none text-sm">
-                        </div>
-
-                        <!-- الاسم بالإنجليزية للشهادات -->
-                        <div>
-                            <label for="vol-name-en" class="block text-sm font-bold text-yrcs-slate mb-1.5"><span data-i18n="lblNameEn">الاسم الكامل باللغة الإنجليزية (لإصدار الشهادات)</span> <span class="text-yrcs-red">*</span></label>
-                            <input type="text" id="vol-name-en" name="name_en" dir="ltr" required placeholder="Full Name in English for Certificates" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yrcs-red focus:ring-2 focus:ring-red-100 outline-none text-sm text-left">
-                        </div>
-
-                        <!-- الجنس وتاريخ الميلاد -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="vol-gender" class="block text-sm font-bold text-yrcs-slate mb-1.5"><span data-i18n="lblGender">الجنس</span> <span class="text-yrcs-red">*</span></label>
-                                <select id="vol-gender" name="gender" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yrcs-red focus:ring-2 focus:ring-red-100 outline-none text-sm bg-white">
-                                    <option value="">اختر الجنس / Select...</option>
-                                    <option value="ذكر">ذكر / Male</option>
-                                    <option value="أنثى">أنثى / Female</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="vol-dob" class="block text-sm font-bold text-yrcs-slate mb-1.5"><span data-i18n="lblDob">تاريخ الميلاد</span> <span class="text-yrcs-red">*</span></label>
-                                <input type="date" id="vol-dob" name="dob" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yrcs-red focus:ring-2 focus:ring-red-100 outline-none text-sm">
-                            </div>
-                        </div>
-
-                        <!-- المديرية في عدن ورقم الهاتف/واتساب -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="vol-district" class="block text-sm font-bold text-yrcs-slate mb-1.5"><span data-i18n="lblDistrict">المديرية في عدن</span> <span class="text-yrcs-red">*</span></label>
-                                <select id="vol-district" name="district" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yrcs-red focus:ring-2 focus:ring-red-100 outline-none text-sm bg-white">
-                                    <option value="">اختر المديرية / District...</option>
-                                    <option value="خور مكسر">خور مكسر / Khor Maksar</option>
-                                    <option value="كريتر">كريتر / Crater</option>
-                                    <option value="المعلا">المعلا / Al Mualla</option>
-                                    <option value="التواهي">التواهي / Tawahi</option>
-                                    <option value="الشيخ عثمان">الشيخ عثمان / Sheikh Othman</option>
-                                    <option value="المنصورة">المنصورة / Al Mansoura</option>
-                                    <option value="دار سعد">دار سعد / Dar Sad</option>
-                                    <option value="البريقة">البريقة / Al Buraiqeh</option>
-                                    <option value="أخرى">أخرى / Other</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="vol-phone" class="block text-sm font-bold text-yrcs-slate mb-1.5"><span data-i18n="lblPhone">رقم الهاتف / واتساب</span> <span class="text-yrcs-red">*</span></label>
-                                <input type="tel" id="vol-phone" name="phone" dir="ltr" required placeholder="+967 7X XXX XXXX" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yrcs-red focus:ring-2 focus:ring-red-100 outline-none text-sm text-left">
-                            </div>
-                        </div>
-
-                        <!-- المؤهل العلمي والتخصص ونوع الطلب -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="vol-education" class="block text-sm font-bold text-yrcs-slate mb-1.5"><span data-i18n="lblEdu">المؤهل العلمي والتخصص</span> <span class="text-yrcs-red">*</span></label>
-                                <input type="text" id="vol-education" name="education" required placeholder="المؤهل والتخصص الدراسي" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yrcs-red focus:ring-2 focus:ring-red-100 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label for="vol-request-type" class="block text-sm font-bold text-yrcs-slate mb-1.5"><span data-i18n="lblReqType">نوع الطلب</span> <span class="text-yrcs-red">*</span></label>
-                                <select id="vol-request-type" name="request_type" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yrcs-red focus:ring-2 focus:ring-red-100 outline-none text-sm bg-white">
-                                    <option value="">اختر نوع الطلب / Request Type...</option>
-                                    <option value="متطوع جديد">متطوع جديد / New Volunteer</option>
-                                    <option value="دورة إسعافات أولية">دورة إسعافات أولية / First Aid Course</option>
-                                    <option value="كلاهما">كلاهما / Both</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- الخبرة السابقة -->
-                        <div>
-                            <label for="vol-experience" class="block text-sm font-bold text-yrcs-slate mb-1.5"><span data-i18n="lblExp">الخبرة السابقة (تطوعية أو صحية أو تدريبية)</span></label>
-                            <textarea id="vol-experience" name="experience" rows="3" placeholder="اذكر أي خبرات أو مشاركات سابقة إن وجدت..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yrcs-red focus:ring-2 focus:ring-red-100 outline-none text-sm"></textarea>
-                        </div>
-
-                        <button type="submit" id="vol-submit-btn" class="w-full bg-yrcs-red hover:bg-yrcs-dark text-white font-bold py-4 px-6 rounded-xl shadow-md transition-all text-base cursor-pointer flex items-center justify-center gap-2">
-                            <span data-i18n="btnSubmitVol">إرسال طلب التسجيل</span>
-                        </button>
-                    </form>
-
-                    <!-- تأكيد مرئي مع رقم مرجعي فوري -->
-                    <div id="volunteer-confirmation" class="hidden mt-5 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
-                        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                            </svg>
-                        </div>
-                        <h4 class="text-lg font-black text-emerald-950 mb-1">تم تسجيل الطلب بنجاح</h4>
-                        <p class="text-xs sm:text-sm text-emerald-800 mb-3">
-                            الاسم: <strong id="conf-name"></strong> | نوع الطلب: <strong id="conf-type"></strong>
-                        </p>
-                        <div class="inline-block bg-white px-4 py-2 rounded-xl border border-emerald-300 text-xs sm:text-sm font-bold text-yrcs-slate mb-3">
-                            الرقم المرجعي الفوري: <span id="conf-ref" class="text-yrcs-red font-mono"></span>
-                        </div>
-                        <p id="sheets-delivery-status" class="text-xs text-emerald-800 bg-white/80 border border-emerald-200 rounded-xl p-2.5 mb-4"></p>
-                        <button type="button" onclick="resetVolunteerForm()" class="text-sm font-bold text-emerald-800 hover:underline cursor-pointer">
-                            إدخال طلب جديد
-                        </button>
-                    </div>
-                </div>
-            </div>
+    <!—5. التدريب والتطوع (
+    <section id="volunteering" class="py-16 sm:py-24 bg-gray-50 border-y border-gray-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-yrcs-red font-bold text-sm">المشاركة المجتمعية</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-yrcs-slate mt-1.5 mb-4">التدريب والتطوع</h2>
+            <p class="text-gray-600 text-base leading-relaxed mb-6">
+                انضم إلى شبكة المتطوعين في فرع عدن للمساهمة في نشر ثقافة الإسعافات الأولية وخدمة المجتمع وفق المبادئ الإنسانية.
+            </p>
+            <a href="#contact" class="inline-flex items-center justify-center bg-yrcs-slate hover:bg-slate-800 text-white font-bold px-7 py-3.5 rounded-xl transition-all">
+                تواصل مع مكتب التنسيق
+            </a>
         </div>
     </section>
 
-    <!-- 6. قسم "التقارير والشفافية" + التحقق الفوري من الشهادات -->
-    <section id="reports" class="py-16 sm:py-24 bg-white border-t border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span data-i18n="repSub" class="text-yrcs-red font-bold text-sm">الشفافية والمتابعة والاعتماد</span>
-                <h2 data-i18n="repTitle" class="text-3xl sm:text-4xl font-black text-yrcs-slate mt-1.5 mb-4">التقارير والتحقق من الشهادات</h2>
-                <p data-i18n="repDesc" class="text-gray-600 text-base sm:text-lg">
-                    يمكن للمتدربين وجهات التوظيف التحقق الفوري من صحة الشهادات الصادرة عن فرع عدن، واستعراض التقارير الدورية والنشرات التوعوية.
+    <!—6. التقارير والتحقق الإلكتروني المباشر من الشهادات (
+    <section id="reports" class="py-16 sm:py-24 bg-slate-950 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-bold mb-3">
+                    قاعدة البيانات المعتمدة
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mb-3">التحقق الإلكتروني من الشهادات التدريبية</h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    أدخل الرقم التسلسلي للشهادة للتأكد من اعتمادها لدى فرع عدن.
                 </p>
             </div>
 
-            <!-- أداة التحقق الفوري من صحة الشهادات التدريبية -->
-            <div class="max-w-3xl mx-auto mb-14 bg-gradient-to-br from-yrcs-slate to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-slate-700">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="w-11 h-11 rounded-2xl bg-yrcs-red/20 border border-red-400/30 text-red-400 flex items-center justify-center shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3 data-i18n="certVerifyTitle" class="text-lg sm:text-xl font-black text-white">التحقق الإلكتروني من الشهادات التدريبية</h3>
-                        <p data-i18n="certVerifySub" class="text-xs sm:text-sm text-slate-300">أدخل الرقم التسلسلي للشهادة للتأكد من اعتمادها لدى فرع عدن</p>
-                    </div>
-                </div>
-
-                <form onsubmit="verifyCertificate(event)" class="mt-5 flex flex-col sm:flex-row gap-3">
-                    <input type="text" id="cert-serial-input" dir="ltr" required placeholder="مثال: YRCS-ADN-2027-001" class="flex-1 px-4 py-3.5 rounded-xl bg-white text-yrcs-slate font-mono text-sm font-bold placeholder:font-sans placeholder:font-normal outline-none focus:ring-2 focus:ring-yrcs-red text-left">
-                    <button type="submit" class="bg-yrcs-red hover:bg-yrcs-dark text-white font-bold px-6 py-3.5 rounded-xl transition-colors text-sm sm:text-base cursor-pointer shrink-0">
-                        <span data-i18n="certVerifyBtn">تحقق الآن</span>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <form id="homeVerifyForm" class="flex flex-col sm:flex-row gap-3 mb-5">
+                    <input
+                        Id="homeCertInput"
+                        Type="text"
+                        Placeholder="مثال: YRCS-ADEN-001"
+                        Autocomplete="off"
+                        Class="flex-1 bg-white text-slate-900 placeholder-slate-400 rounded-xl px-4 py-3.5 text-base font-bold border-2 border-transparent focus:border-yrcs-red focus:outline-none"
+                    />
+                    <button
+                        Type="submit"
+                        Class="bg-yrcs-red hover:bg-yrcs-dark text-white font-extrabold px-7 py-3.5 rounded-xl transition-colors cursor-pointer shrink-0"
+                    >
+                        تحقق الآن
                     </button>
                 </form>
 
-                <!-- أمثلة تجريبية سريعة للاختبار -->
-                <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-300">
-                    <span data-i18n="certSampleHint">أرقام تجريبية للمعاينة:</span>
-                    <button type="button" onclick="fillSampleCert('YRCS-ADN-2027-001')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-mono text-amber-300 cursor-pointer">YRCS-ADN-2027-001</button>
-                    <button type="button" onclick="fillSampleCert('YRCS-ADN-2027-002')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-mono text-amber-300 cursor-pointer">YRCS-ADN-2027-002</button>
-                </div>
-
-                <!-- نتيجة التحقق -->
-                <div id="cert-result-box" class="hidden mt-5"></div>
-            </div>
-
-            <!-- البطاقات الثلاث للتقارير -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- بطاقة 1 -->
-                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-                    <div>
-                        <span data-i18n="r1Tag" class="inline-block px-3 py-1 rounded-full bg-yrcs-light text-yrcs-red text-xs font-bold mb-4">تقارير دورية</span>
-                        <h3 data-i18n="r1Title" class="text-lg font-extrabold text-yrcs-slate mb-2">تقارير الإنجازات الشهرية والسنوية</h3>
-                        <p data-i18n="r1Desc" class="text-sm text-gray-600 leading-relaxed mb-6">
-                            ملخصات الأنشطة الميدانية، المساعدات الإغاثية، وخدمات الرعاية الصحية المنفذة في مديريات عدن.
-                        </p>
-                    </div>
-                    <button type="button" onclick="openReportModal('تقارير الإنجازات الشهرية والسنوية – فرع عدن', 'تشمل هذه التقارير ملخص الأنشطة الشهرية والسنوية لفرع عدن في مجالات الإغاثة، الرعاية الصحية الأولية، الصحة المجتمعية، وبناء القدرات وفق آليات المتابعة والتقييم المعتمدة.')" class="w-full py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-yrcs-red hover:text-white text-yrcs-slate font-bold text-sm transition-colors cursor-pointer">
-                        <span data-i18n="previewBtn">معاينة الملخص</span>
-                    </button>
-                </div>
-
-                <!-- بطاقة 2 -->
-                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-                    <div>
-                        <span data-i18n="r2Tag" class="inline-block px-3 py-1 rounded-full bg-yrcs-light text-yrcs-red text-xs font-bold mb-4">مؤشرات وأرقام</span>
-                        <h3 data-i18n="r2Title" class="text-lg font-extrabold text-yrcs-slate mb-2">إحصائيات التدخلات الإسعافية والدورات</h3>
-                        <p data-i18n="r2Desc" class="text-sm text-gray-600 leading-relaxed mb-6">
-                            بيانات الاستجابة الإسعافية، الحالات المنقولة، ودورات الإسعافات الأولية وإدارة الكوارث المنفذة.
-                        </p>
-                    </div>
-                    <button type="button" onclick="openReportModal('إحصائيات التدخلات الإسعافية والدورات التدريبية', 'توثق هذه البطاقة مؤشرات الاستجابة الإسعافية على مدار 24 ساعة، وحالات التدخل الطارئ، وعدد المستفيدين من دورات الإسعافات الأولية الأساسية وبرامج التوعية المجتمعية.')" class="w-full py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-yrcs-red hover:text-white text-yrcs-slate font-bold text-sm transition-colors cursor-pointer">
-                        <span data-i18n="previewBtn">معاينة الملخص</span>
-                    </button>
-                </div>
-
-                <!-- بطاقة 3 -->
-                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-                    <div>
-                        <span data-i18n="r3Tag" class="inline-block px-3 py-1 rounded-full bg-yrcs-light text-yrcs-red text-xs font-bold mb-4">توعية وإرشاد</span>
-                        <h3 data-i18n="r3Title" class="text-lg font-extrabold text-yrcs-slate mb-2">النشرات التوعوية</h3>
-                        <p data-i18n="r3Desc" class="text-sm text-gray-600 leading-relaxed mb-6">
-                            مواد إرشادية مبسطة حول الإسعافات الأولية، الوقاية الصحية، والسلامة المجتمعية أثناء الطوارئ.
-                        </p>
-                    </div>
-                    <button type="button" onclick="openReportModal('النشرات التوعوية – فرع عدن', 'تتضمن النشرات التوعوية إرشادات عملية للأسرة والمجتمع حول التعامل الأولي مع الحروق والجروح والإغماء، والوقاية من الأمراض الموسمية، وتعزيز السلامة المنزلية.')" class="w-full py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-yrcs-red hover:text-white text-yrcs-slate font-bold text-sm transition-colors cursor-pointer">
-                        <span data-i18n="previewBtn">معاينة الملخص</span>
-                    </button>
+                <div id="homeVerifyOutput" class="rounded-2xl bg-slate-800/80 border border-slate-700 p-4 text-sm text-slate-200">
+                    أدخل رقم الشهادة أو امسح رمز QR للتحقق.
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 7. قسم "تواصل معنا" -->
-    <section id="contact" class="py-16 sm:py-24 bg-gray-50 border-t border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span data-i18n="conSub" class="text-yrcs-red font-bold text-sm">التواصل والشراكات</span>
-                <h2 data-i18n="conTitle" class="text-3xl sm:text-4xl font-black text-yrcs-slate mt-1.5 mb-4">تواصل معنا</h2>
-                <p data-i18n="conDesc" class="text-gray-600 text-base sm:text-lg">
-                    للاستفسارات، طلبات التدريب للمؤسسات، أو مقترحات الشراكة والتنسيق الإنساني مع فرع عدن.
-                </p>
+    <!—7. تواصل معنا (
+    <footer id="contact" class="bg-white border-t border-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-600">
+            <div>
+                <strong class="text-yrcs-slate">جمعية الهلال الأحمر اليمني – فرع عدن</strong>
+                <span class="block text-xs text-gray-500 mt-1">مديرية خور مكسر – محافظة عدن</span>
             </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- بيانات الاتصال والقنوات الرسمية -->
-                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-5">
-                    <h3 data-i18n="conInfoTitle" class="text-xl font-extrabold text-yrcs-slate border-b border-gray-100 pb-4">بيانات التواصل الرسمية</h3>
-
-                    <div>
-                        <span data-i18n="conAddrLbl" class="block text-xs font-bold text-gray-500 mb-1">العنوان</span>
-                        <p data-i18n="cardHqText" class="text-sm font-bold text-yrcs-slate">مديرية خور مكسر – محافظة عدن</p>
-                    </div>
-
-                    <div>
-                        <span data-i18n="conEmailLbl" class="block text-xs font-bold text-gray-500 mb-1">البريد الإلكتروني الرسمي</span>
-                        <p class="text-sm font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2" dir="ltr">[يُضاف البريد الإلكتروني الرسمي للفرع]</p>
-                    </div>
-
-                    <div>
-                        <span data-i18n="conPhoneLbl" class="block text-xs font-bold text-gray-500 mb-1">هاتف العمليات والطوارئ (اتصال مباشر)</span>
-                        <a id="contact-emergency-link" href="#emergency-settings" onclick="handleEmergencyCallClick(event)" class="block text-sm font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl px-3.5 py-2 transition-colors" dir="ltr">
-                            <span id="contact-emergency-number-display">[يُضاف رقم هاتف العمليات للفرع]</span>
-                        </a>
-                    </div>
-
-                    <div class="pt-2">
-                        <span data-i18n="conSocialLbl" class="block text-xs font-bold text-gray-500 mb-2.5">روابط القنوات الرسمية</span>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3.5 py-2 rounded-xl bg-gray-100 text-yrcs-slate text-xs font-bold border border-gray-200">فيسبوك الرسمي (يُربط الرابط)</span>
-                            <span class="px-3.5 py-2 rounded-xl bg-gray-100 text-yrcs-slate text-xs font-bold border border-gray-200">منصة X الرسمية (يُربط الرابط)</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- استمارة التواصل والاستفسارات والشراكات -->
-                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-lg">
-                    <h3 data-i18n="conFormTitle" class="text-xl font-extrabold text-yrcs-slate mb-4">استمارة التواصل والاستفسارات والشراكات</h3>
-
-                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="con-name" class="block text-sm font-bold text-yrcs-slate mb-1.5"><span data-i18n="lblConName">الاسم / اسم الجهة</span> <span class="text-yrcs-red">*</span></label>
-                                <input type="text" id="con-name" name="sender_name" required placeholder="الاسم الكامل أو اسم المؤسسة" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yrcs-red focus:ring-2 focus:ring-red-100 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label for="con-type" class="block text-sm font-bold text-yrcs-slate mb-1.5"><span data-i18n="lblConType">نوع التواصل</span> <span class="text-yrcs-red">*</span></label>
-                                <select id="con-type" name="contact_type" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yrcs-red focus:ring-2 focus:ring-red-100 outline-none text-sm bg-white">
-                                    <option value="استفسار">استفسار / Inquiry</option>
-                                    <option value="شراكة">شراكة / Partnership</option>
-                                    <option value="طلب تدريب">طلب تدريب / Training Request</option>
-                                    <option value="أخرى">أخرى / Other</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="con-contact" class="block text-sm font-bold text-yrcs-slate mb-1.5"><span data-i18n="lblConWay">وسيلة التواصل (هاتف أو بريد إلكتروني)</span> <span class="text-yrcs-red">*</span></label>
-                            <input type="text" id="con-contact" name="contact_info" required placeholder="رقم الهاتف أو البريد الإلكتروني" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yrcs-red focus:ring-2 focus:ring-red-100 outline-none text-sm">
-                        </div>
-
-                        <div>
-                            <label for="con-message" class="block text-sm font-bold text-yrcs-slate mb-1.5"><span data-i18n="lblConMsg">نص الرسالة</span> <span class="text-yrcs-red">*</span></label>
-                            <textarea id="con-message" name="message" rows="4" required placeholder="اكتب تفاصيل الاستفسار أو مقترح الشراكة..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yrcs-red focus:ring-2 focus:ring-red-100 outline-none text-sm"></textarea>
-                        </div>
-
-                        <button type="submit" id="con-submit-btn" class="w-full bg-yrcs-slate hover:bg-yrcs-red text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-colors text-base cursor-pointer">
-                            <span data-i18n="btnSendMsg">إرسال الرسالة</span>
-                        </button>
-                    </form>
-
-                    <div id="contact-confirmation" class="hidden mt-5 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
-                        <h4 class="font-extrabold text-emerald-950 text-base mb-1">تم استلام الرسالة بنجاح</h4>
-                        <p id="con-delivery-status" class="text-xs sm:text-sm text-emerald-800 mb-3"></p>
-                        <button type="button" onclick="resetContactForm()" class="text-xs font-bold text-emerald-800 hover:underline cursor-pointer">
-                            إرسال رسالة أخرى
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 8. الفوتر المؤسسي (Footer) -->
-    <footer class="bg-yrcs-slate text-gray-300 pt-12 pb-8 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-slate-700">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center shrink-0">
-                        <svg class="w-7 h-7" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M63 14C41.4609 14 24 31.4609 24 53C24 74.5391 41.4609 92 63 92C70.1 92 76.75 90.1 82.45 86.75C68.25 84.05 57.5 71.55 57.5 56.5C57.5 41.45 68.25 28.95 82.45 26.25C76.75 22.9 70.1 14 63 14Z" fill="#ED1B24"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <span data-i18n="footerTitle" class="block text-base font-extrabold text-white">جمعية الهلال الأحمر اليمني – فرع عدن</span>
-                        <span data-i18n="cardHqText" class="block text-xs text-slate-400">مديرية خور مكسر – محافظة عدن</span>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap gap-4 text-xs sm:text-sm font-semibold">
-                    <a href="#about" data-i18n="navAbout" class="hover:text-white transition-colors">من نحن</a>
-                    <a href="#programs" data-i18n="navPrograms" class="hover:text-white transition-colors">البرامج والخدمات</a>
-                    <a href="#volunteering" data-i18n="navVol" class="hover:text-white transition-colors">التدريب والتطوع</a>
-                    <a href="#reports" data-i18n="navReports" class="hover:text-white transition-colors">التقارير والتحقق</a>
-                    <a href="#contact" data-i18n="navContact" class="hover:text-white transition-colors">تواصل معنا</a>
-                </div>
-            </div>
-
-            <!-- إشعار الاعتماد الرسمي -->
-            <div class="mt-6 p-4 rounded-2xl bg-slate-800/80 border border-slate-700 text-xs text-slate-300 leading-relaxed">
-                <strong data-i18n="footerNoticeBold">إشعار مؤسسي:</strong>
-                <span data-i18n="footerNoticeText">هذه البوابة الإلكترونية مجهزة بالكامل للعمل التشغيلي لجمعية الهلال الأحمر اليمني – فرع عدن، وتشمل الربط مع جداول Google Sheets، والتحقق الإلكتروني من الشهادات، والاتصال المباشر بغرفة العمليات فور اعتماد الرقم الرسمي.</span>
-            </div>
-
-            <div class="mt-6 text-center sm:text-start text-xs text-slate-400">
-                جمعية الهلال الأحمر اليمني – فرع عدن • معاً من أجل الإنسانية
+            <div class="text-xs text-gray-500">
+                منصة التحقق الإلكتروني المباشر للشهادات المعتمدة
             </div>
         </div>
     </footer>
 
-    <!-- نافذة الطوارئ المنبثقة (تدعم الاتصال المباشر بلمسة واحدة) -->
-    <div id="emergency-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-t-8 border-yrcs-red relative">
-            <button type="button" onclick="closeEmergencyModal()" class="absolute top-4 left-4 p-2 rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700 cursor-pointer" aria-label="إغلاق">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
-            <h3 class="text-xl font-black text-yrcs-slate mb-2">غرفة العمليات والطوارئ – فرع عدن</h3>
-            <p class="text-sm text-gray-600 leading-relaxed mb-4">
-                تعمل فرق الطوارئ والإسعاف في فرع عدن (خور مكسر) على مدار 24 ساعة. عند اعتماد الرقم الرسمي في إعدادات الكود، يعمل الزر أدناه للاتصال المباشر بلمسة واحدة:
+    <!—نافذة الطوارئ (
+    <div id="emergencyModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-red-100">
+            <h3 class="text-lg font-black text-yrcs-slate mb-2">غرفة العمليات والطوارئ – فرع عدن</h3>
+            <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                للبلاغات الإسعافية العاجلة، يرجى التواصل مع غرفة العمليات المعتمدة في فرع عدن على مدار 24 ساعة.
             </p>
-            <div class="p-3.5 rounded-xl bg-yrcs-light border border-red-200 text-xs sm:text-sm font-bold text-yrcs-red mb-5 flex items-center justify-between">
-                <span>رقم العمليات:</span>
-                <span id="modal-emergency-number-display" dir="ltr">[يُضاف رقم العمليات الرسمي للفرع]</span>
-            </div>
-            <div class="flex gap-3">
-                <a id="modal-direct-call-btn" href="#contact" onclick="handleEmergencyCallClick(event)" class="flex-1 inline-flex items-center justify-center gap-2 bg-yrcs-red hover:bg-yrcs-dark text-white font-bold py-3 px-4 rounded-xl text-sm transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                    </svg>
-                    <span>اتصال مباشر بالعمليات</span>
-                </a>
-                <button type="button" onclick="closeEmergencyModal()" class="px-4 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-yrcs-slate font-bold text-sm cursor-pointer">
-                    إغلاق
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة معاينة التقارير المنبثقة -->
-    <div id="report-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative">
-            <button type="button" onclick="closeReportModal()" class="absolute top-4 left-4 p-2 rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700 cursor-pointer" aria-label="إغلاق">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
-            <span class="inline-block px-3 py-1 rounded-full bg-yrcs-light text-yrcs-red text-xs font-bold mb-3">ملخص التقرير</span>
-            <h3 id="report-modal-heading" class="text-lg sm:text-xl font-black text-yrcs-slate mb-3"></h3>
-            <p id="report-modal-text" class="text-sm sm:text-base text-gray-700 leading-relaxed bg-gray-50 p-4 rounded-2xl border border-gray-200 mb-5"></p>
-            <button type="button" onclick="closeReportModal()" class="w-full bg-yrcs-slate hover:bg-yrcs-red text-white font-bold py-2.5 rounded-xl text-sm transition-colors cursor-pointer">
-                إغلاق
-            </button>
-        </div>
-    </div>
-
-    <script>
-        /* =====================================================================
-           إعدادات الربط والتشغيل الموحدة (تُحدّث هنا مرة واحدة وتنعكس على كامل الموقع)
-           ===================================================================== */
-        const PORTAL_CONFIG = {
-            // 1. ضع رقم العمليات الرسمي للفرع هنا (مثال: "+9672234567") لتفعيل الاتصال المباشر (tel:) فوراً
-            emergencyPhone: "",
-
-            // 2. ضع رابط تطبيق الويب من Google Apps Script المربوط بـ Google Sheets هنا:
-            googleSheetsWebAppUrl: ""
-        };
-
-        // قاعدة بيانات شهادات معتمدة (يمكن توسيعها أو ربطها بجدول Google Sheets)
-        const CERTIFICATES_DB = {
-            "YRCS-ADN-2027-001": {
-                traineeAr: "أحمد محمد سالم باوزير",
-                traineeEn: "Ahmed Mohammed Salem Bawazeer",
-                courseAr: "دورة الإسعافات الأولية الأساسية (Basic First Aid)",
-                courseEn: "Basic First Aid Training Course",
-                date: "2027-02-15",
-                venue: "مقر فرع عدن – خور مكسر"
-            },
-            "YRCS-ADN-2027-002": {
-                traineeAr: "فاطمة علي عبدالله السقاف",
-                traineeEn: "Fatima Ali Abdullah Al-Saqqaf",
-                courseAr: "إدارة الكوارث والاستجابة للطوارئ",
-                courseEn: "Disaster Management & Emergency Response",
-                date: "2027-03-10",
-                venue: "ثانوية عدن النموذجية"
-            }
-        };
-
-        // تفعيل روابط الاتصال المباشر tel: عند توفر الرقم
-        function initEmergencyPhoneLinks() {
-            const cleanPhone = PORTAL_CONFIG.emergencyPhone.trim();
-            const heroLink = document.getElementById('hero-emergency-link');
-            const contactLink = document.getElementById('contact-emergency-link');
-            const modalBtn = document.getElementById('modal-direct-call-btn');
-
-            if (cleanPhone) {
-                const telHref = `tel:${cleanPhone.replace(/\s+/g, '')}`;
-                heroLink.href = telHref;
-                contactLink.href = telHref;
-                modalBtn.href = telHref;
-
-                document.getElementById('hero-emergency-number-display').textContent = cleanPhone;
-                document.getElementById('contact-emergency-number-display').textContent = cleanPhone;
-                document.getElementById('modal-emergency-number-display').textContent = cleanPhone;
-                document.getElementById('call-badge-status').textContent = 'اتصال نشط';
-                document.getElementById('call-badge-status').className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300';
-            }
-        }
-
-        function handleEmergencyCallClick(event) {
-            if (!PORTAL_CONFIG.emergencyPhone.trim()) {
-                event.preventDefault();
-                openEmergencyModal();
-            }
-        }
-
-        // التحقق الإلكتروني من الشهادات
-        function fillSampleCert(serial) {
-            document.getElementById('cert-serial-input').value = serial;
-        }
-
-        function verifyCertificate(event) {
-            event.preventDefault();
-            const rawSerial = document.getElementById('cert-serial-input').value.trim().toUpperCase();
-            const resultBox = document.getElementById('cert-result-box');
-            const cert = CERTIFICATES_DB[rawSerial];
-
-            resultBox.classList.remove('hidden');
-
-            if (cert) {
-                resultBox.innerHTML = `
-                    <div class="p-4 sm:p-5 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-white">
-                        <div class="flex items-center gap-2 text-emerald-300 font-extrabold text-sm sm:text-base mb-2">
-                            <span>✓ شهادة معتمدة وصحيحة لدى فرع عدن</span>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-200">
-                            <div><span class="text-slate-400">اسم المتدرب:</span> <strong>${cert.traineeAr}</strong></div>
-                            <div dir="ltr" class="text-left sm:text-right"><span class="text-slate-400">Name:</span> <strong>${cert.traineeEn}</strong></div>
-                            <div><span class="text-slate-400">الدورة:</span> ${cert.courseAr}</div>
-                            <div><span class="text-slate-400">تاريخ الإصدار:</span> <span class="font-mono">${cert.date}</span></div>
-                        </div>
-                    </div>
-                `;
-            } else {
-                resultBox.innerHTML = `
-                    <div class="p-4 rounded-2xl bg-red-500/20 border border-red-400/40 text-red-200 text-xs sm:text-sm font-bold">
-                        ✕ عذراً، الرقم التسلسلي (${rawSerial}) غير مسجل في قاعدة البيانات المعتمدة. يرجى التأكد من كتابة الرقم بدقة كما هو مطبوع على الشهادة.
-                    </div>
-                `;
-            }
-        }
-
-        // بيانات المبادئ السبعة الأساسية للحركة الدولية
-        const principles = [
-            {
-                id: 1,
-                title: "الإنسانية",
-                titleEn: "Humanity",
-                desc: "تسعى الحركة الدولية للصليب الأحمر والهلال الأحمر إلى منع وتخفيف المعاناة الإنسانية أينما وُجدت دون تمييز، وحماية الحياة والصحة وضمان احترام الكائن البشري.",
-                descEn: "The International Red Cross and Red Crescent Movement endeavours to prevent and alleviate human suffering wherever it may be found, to protect life and health and to ensure respect for the human being."
-            },
-            {
-                id: 2,
-                title: "عدم التحيز",
-                titleEn: "Impartiality",
-                desc: "لا تميّز الحركة على أساس الجنسية أو العرق أو المعتقدات الدينية أو الطبقات الاجتماعية أو الآراء السياسية، وتسعى إلى إغاثة الأفراد وفقاً لمدى معاناتهم وإعطاء الأولوية للحالات الأكثر إلحاحاً.",
-                descEn: "It makes no discrimination as to nationality, race, religious beliefs, class or political opinions. It endeavours to relieve the suffering of individuals, being guided solely by their needs."
-            },
-            {
-                id: 3,
-                title: "الحياد",
-                titleEn: "Neutrality",
-                desc: "للاحتفاظ بثقة الجميع، تمتنع الحركة عن الانحياز لأي طرف في النزاعات أو الدخول في جدالات ذات طابع سياسي أو عنصري أو ديني أو أيديولوجي.",
-                descEn: "In order to continue to enjoy the confidence of all, the Movement may not take sides in hostilities or engage at any time in controversies of a political, racial, religious or ideological nature."
-            },
-            {
-                id: 4,
-                title: "الاستقلال",
-                titleEn: "Independence",
-                desc: "الحركة مستقلة؛ فالجمعيات الوطنية، وإن كانت مساعدة للسلطات العامة في خدماتها الإنسانية وخاضعة لقوانين بلدانها، تحافظ على استقلاليتها الذاتية للعمل وفق مبادئ الحركة.",
-                descEn: "The Movement is independent. The National Societies, while auxiliaries in the humanitarian services of their governments, must always maintain their autonomy."
-            },
-            {
-                id: 5,
-                title: "الخدمة التطوعية",
-                titleEn: "Voluntary Service",
-                desc: "هي حركة إغاثة طوعية لا تبغي الربح بأي شكل من الأشكال، وتقوم على العطاء الطوعي لخدمة المجتمع.",
-                descEn: "It is a voluntary relief movement not prompted in any manner by desire for gain."
-            },
-            {
-                id: 6,
-                title: "الوحدة",
-                titleEn: "Unity",
-                desc: "لا يمكن أن توجد في البلد الواحد إلا جمعية وطنية واحدة للصليب الأحمر أو الهلال الأحمر، مفتوحة للجميع وتمتد أنشطتها الإنسانية إلى كافة أرجاء البلاد.",
-                descEn: "There can be only one Red Cross or one Red Crescent Society in any one country. It must be open to all and carry on its humanitarian work throughout its territory."
-            },
-            {
-                id: 7,
-                title: "العالمية",
-                titleEn: "Universality",
-                desc: "حركة عالمية تتمتع فيها جميع الجمعيات الوطنية بوضع متساوٍ، وتتقاسم مسؤوليات وواجبات متبادلة في مساعدة بعضها البعض.",
-                descEn: "The International Red Cross and Red Crescent Movement, in which all Societies have equal status and share equal responsibilities and duties in helping each other, is worldwide."
-            }
-        ];
-
-        // قاموس الترجمة المزدوج (عربي / إنجليزي)
-        const I18N = {
-            ar: {
-                brandTitle: "جمعية الهلال الأحمر اليمني",
-                brandSub: "فرع عدن",
-                navAbout: "من نحن",
-                navPrograms: "البرامج والخدمات",
-                navVol: "التدريب والتطوع",
-                navReports: "التقارير والتحقق",
-                navContact: "تواصل معنا",
-                emergencyBtn: "طوارئ وإسعاف",
-                heroBadge: "جمعية الهلال الأحمر اليمني – فرع عدن",
-                heroTitleMain: "معاً من أجل الإنسانية..",
-                heroTitleSub: "استجابة سريعة، رعاية مستدامة، ومجتمع أكثر مرونة",
-                heroDesc: "نعمل على مدار الساعة في محافظة عدن لتقديم خدمات الإسعاف والطوارئ، الرعاية الصحية الأولية، الإغاثة الإنسانية، وتأهيل المتطوعين وفق المبادئ الأساسية للحركة الدولية.",
-                heroCtaVol: "سجّل كمتطوع الآن",
-                heroCtaVerify: "التحقق من الشهادات",
-                cardHqTitle: "المقر الرئيسي",
-                cardHqText: "مديرية خور مكسر – محافظة عدن",
-                cardHoursTitle: "ساعات العمل الإداري",
-                cardHoursText: "الأحد إلى الخميس<br><strong class='text-yrcs-slate'>8:00 ص – 2:00 ظ</strong>",
-                cardEmergTitle: "فرق الطوارئ والإسعاف",
-                cardEmergText: "على مدار 24 ساعة",
-                cardOpsTitle: "رقم العمليات والطوارئ",
-                aboutSub: "التعريف بالفرع",
-                aboutTitle: "من نحن",
-                aboutBody: "يعمل فرع جمعية الهلال الأحمر اليمني في محافظة عدن كذراع إنساني رائد في مجال الاستجابة للطوارئ، وتقديم خدمات الرعاية الصحية الأولية، وبناء قدرات المجتمعات المحلية لمواجهة الأزمات والكوارث، مسترشدين بالمبادئ السبعة الأساسية للحركة الدولية للصليب الأحمر والهلال الأحمر.",
-                principlesTitle: "المبادئ السبعة الأساسية للحركة الدولية",
-                principlesHint: "مرّر المؤشر أو انقر على أي مبدأ لاستعراض وصفه الموجز",
-                progSub: "مجالات العمل الإنساني في عدن",
-                progTitle: "برامجنا وخدماتنا",
-                progDesc: "نقدم خدماتنا الإنسانية والصحية والميدانية عبر أربعة برامج رئيسية تلبي احتياجات المجتمع في محافظة عدن:",
-                p1Title: "1. خدمات الإسعاف والطوارئ والاستجابة للكوارث",
-                p1Desc: "تشغيل سيارات الإسعاف لنقل الحالات الطارئة والحرجة على مدار الساعة، والتدخل السريع في الحوادث والكوارث والأزمات الإنسانية بالتنسيق مع الجهات المعنية والشركاء.",
-                p2Title: "2. الرعاية الصحية الأولية والصحة المجتمعية",
-                p2Desc: "تقديم الخدمات الطبية والعلاجية ورعاية الأمومة والطفولة في المراكز الصحية التابعة للفرع، وتنفيذ حملات التوعية الصحية والوقائية للحد من الأوبئة والأمراض المعدية.",
-                p3Title: "3. الإغاثة والدعم الإنساني",
-                p3Desc: "تقييم الاحتياجات الميدانية وتوزيع المساعدات الإغاثية والغذائية والإيوائية للفئات الأكثر ضعفاً والنازحين والمتضررين وفق مبادئ الحياد والشفافية.",
-                p4Title: "4. نشر القانون الدولي الإنساني والمبادئ الأساسية",
-                p4Desc: "تعزيز الوعي بالقيم الإنسانية ومبادئ الحركة الدولية، والتعريف بقواعد القانون الدولي الإنساني وحماية المدنيين والعاملين في المجال الصحي والإنساني.",
-                volSub: "المشاركة المجتمعية وبناء القدرات",
-                volTitle: "التدريب والتطوع",
-                volDesc: "يُعدّ المتطوعون الركيزة الأساسية لعمل الهلال الأحمر اليمني في عدن، حيث يسهمون في الاستجابة المجتمعية ونشر الوعي الصحي والمهارات الإسعافية.",
-                volReqTitle: "شروط الانضمام كمتطوع",
-                volReq1: "ألا يقل العمر عن <strong>18 عاماً</strong>.",
-                volReq2: "الالتزام بمبادئ الحركة الدولية للصليب الأحمر والهلال الأحمر.",
-                volReq3: "الاستعداد للمشاركة في الأنشطة الميدانية والتدريبية.",
-                volCoursesTitle: "أبرز الدورات التدريبية",
-                c1Title: "دورة الإسعافات الأولية الأساسية (Basic First Aid)",
-                c1Desc: "تدريب عملي على الإنعاش القلبي الرئوي والتعامل الأولي مع الإصابات والحالات الطارئة.",
-                c2Title: "إدارة الكوارث والاستجابة للطوارئ",
-                c2Desc: "تأهيل المتطوعين وفرق التدخل على خطط الاستجابة والتنسيق الميداني أثناء الأزمات والكوارث.",
-                formVolTitle: "استمارة تسجيل التطوع والدورات التدريبية",
-                formReqHint: "الحقول المميزة بعلامة (<span class='text-yrcs-red font-bold'>*</span>) إلزامية.",
-                sheetsReadyBadge: "جاهز للربط مع Google Sheets",
-                lblNameAr: "الاسم الرباعي الكامل (باللغة العربية)",
-                lblNameEn: "الاسم الكامل باللغة الإنجليزية (لإصدار الشهادات)",
-                lblGender: "الجنس",
-                lblDob: "تاريخ الميلاد",
-                lblDistrict: "المديرية في عدن",
-                lblPhone: "رقم الهاتف / واتساب",
-                lblEdu: "المؤهل العلمي والتخصص",
-                lblReqType: "نوع الطلب",
-                lblExp: "الخبرة السابقة (تطوعية أو صحية أو تدريبية)",
-                btnSubmitVol: "إرسال طلب التسجيل",
-                repSub: "الشفافية والمتابعة والاعتماد",
-                repTitle: "التقارير والتحقق من الشهادات",
-                repDesc: "يمكن للمتدربين وجهات التوظيف التحقق الفوري من صحة الشهادات الصادرة عن فرع عدن، واستعراض التقارير الدورية والنشرات التوعوية.",
-                certVerifyTitle: "التحقق الإلكتروني من الشهادات التدريبية",
-                certVerifySub: "أدخل الرقم التسلسلي للشهادة للتأكد من اعتمادها لدى فرع عدن",
-                certVerifyBtn: "تحقق الآن",
-                certSampleHint: "أرقام تجريبية للمعاينة:",
-                r1Tag: "تقارير دورية",
-                r1Title: "تقارير الإنجازات الشهرية والسنوية",
-                r1Desc: "ملخصات الأنشطة الميدانية، المساعدات الإغاثية، وخدمات الرعاية الصحية المنفذة في مديريات عدن.",
-                r2Tag: "مؤشرات وأرقام",
-                r2Title: "إحصائيات التدخلات الإسعافية والدورات",
-                r2Desc: "بيانات الاستجابة الإسعافية، الحالات المنقولة، ودورات الإسعافات الأولية وإدارة الكوارث المنفذة.",
-                r3Tag: "توعية وإرشاد",
-                r3Title: "النشرات التوعوية",
-                r3Desc: "مواد إرشادية مبسطة حول الإسعافات الأولية، الوقاية الصحية، والسلامة المجتمعية أثناء الطوارئ.",
-                previewBtn: "معاينة الملخص",
-                conSub: "التواصل والشراكات",
-                conTitle: "تواصل معنا",
-                conDesc: "للاستفسارات، طلبات التدريب للمؤسسات، أو مقترحات الشراكة والتنسيق الإنساني مع فرع عدن.",
-                conInfoTitle: "بيانات التواصل الرسمية",
-                conAddrLbl: "العنوان",
-                conEmailLbl: "البريد الإلكتروني الرسمي",
-                conPhoneLbl: "هاتف العمليات والطوارئ (اتصال مباشر)",
-                conSocialLbl: "روابط القنوات الرسمية",
-                conFormTitle: "استمارة التواصل والاستفسارات والشراكات",
-                lblConName: "الاسم / اسم الجهة",
-                lblConType: "نوع التواصل",
-                lblConWay: "وسيلة التواصل (هاتف أو بريد إلكتروني)",
-                lblConMsg: "نص الرسالة",
-                btnSendMsg: "إرسال الرسالة",
-                footerTitle: "جمعية الهلال الأحمر اليمني – فرع عدن",
-                footerNoticeBold: "إشعار مؤسسي:",
-                footerNoticeText: "هذه البوابة الإلكترونية مجهزة بالكامل للعمل التشغيلي لجمعية الهلال الأحمر اليمني – فرع عدن، وتشمل الربط مع جداول Google Sheets، والتحقق الإلكتروني من الشهادات، والاتصال المباشر بغرفة العمليات فور اعتماد الرقم الرسمي."
-            },
-            en: {
-                brandTitle: "Yemen Red Crescent Society",
-                brandSub: "Aden Branch",
-                navAbout: "About Us",
-                navPrograms: "Programs",
-                navVol: "Volunteering",
-                navReports: "Reports & Verify",
-                navContact: "Contact",
-                emergencyBtn: "Emergency & EMS",
-                heroBadge: "Yemen Red Crescent Society – Aden Branch",
-                heroTitleMain: "Together for Humanity..",
-                heroTitleSub: "Rapid Response, Sustainable Care, and a More Resilient Community",
-                heroDesc: "Operating 24/7 across Aden Governorate to deliver emergency ambulance services, primary healthcare, humanitarian relief, and volunteer capacity building guided by the Fundamental Principles.",
-                heroCtaVol: "Register as Volunteer",
-                heroCtaVerify: "Verify Certificate",
-                cardHqTitle: "Headquarters",
-                cardHqText: "Khor Maksar District – Aden",
-                cardHoursTitle: "Admin Working Hours",
-                cardHoursText: "Sunday – Thursday<br><strong class='text-yrcs-slate'>8:00 AM – 2:00 PM</strong>",
-                cardEmergTitle: "Emergency & Ambulance",
-                cardEmergText: "24/7 Operations",
-                cardOpsTitle: "Emergency Operations Line",
-                aboutSub: "Branch Overview",
-                aboutTitle: "About Us",
-                aboutBody: "The Yemen Red Crescent Society (YRCS) – Aden Branch serves as a leading humanitarian actor in emergency response, primary healthcare delivery, and community resilience across Aden, guided by the Seven Fundamental Principles of the International Red Cross and Red Crescent Movement.",
-                principlesTitle: "The Seven Fundamental Principles",
-                principlesHint: "Hover or click any principle to view its brief description",
-                progSub: "Humanitarian Operations in Aden",
-                progTitle: "Programs & Services",
-                progDesc: "We deliver humanitarian, medical, and field services across four core programs tailored to community needs in Aden:",
-                p1Title: "1. Ambulance, Emergency & Disaster Response",
-                p1Desc: "Operating 24/7 emergency ambulance transport for critical cases and rapid disaster intervention in coordination with local authorities and Movement partners.",
-                p2Title: "2. Primary Healthcare & Community Health",
-                p2Desc: "Providing medical consultations, maternal and child care at branch health centers, and community health campaigns to prevent infectious outbreaks.",
-                p3Title: "3. Humanitarian Relief & Support",
-                p3Desc: "Conducting field needs assessments and distributing food, shelter, and relief assistance to vulnerable families and IDPs with full neutrality and transparency.",
-                p4Title: "4. Dissemination of IHL & Fundamental Principles",
-                p4Desc: "Promoting humanitarian values, Movement principles, and International Humanitarian Law (IHL) to protect civilians and healthcare workers.",
-                volSub: "Community Engagement & Capacity Building",
-                volTitle: "Training & Volunteering",
-                volDesc: "Volunteers are the backbone of YRCS Aden Branch, driving community response, health awareness, and first aid readiness.",
-                volReqTitle: "Volunteer Eligibility Criteria",
-                volReq1: "Minimum age of <strong>18 years</strong>.",
-                volReq2: "Commitment to the Fundamental Principles of the Movement.",
-                volReq3: "Readiness to participate in field missions and training courses.",
-                volCoursesTitle: "Key Training Courses",
-                c1Title: "Basic First Aid Course",
-                c1Desc: "Hands-on training in CPR and initial emergency care for injuries and acute medical conditions.",
-                c2Title: "Disaster Management & Emergency Response",
-                c2Desc: "Preparing response teams for field coordination and rapid intervention during disasters and crises.",
-                formVolTitle: "Volunteer & Training Registration Form",
-                formReqHint: "Fields marked with (<span class='text-yrcs-red font-bold'>*</span>) are required.",
-                sheetsReadyBadge: "Google Sheets Sync Ready",
-                lblNameAr: "Full Name in Arabic (4-part name)",
-                lblNameEn: "Full Name in English (For Certificates)",
-                lblGender: "Gender",
-                lblDob: "Date of Birth",
-                lblDistrict: "District in Aden",
-                lblPhone: "Phone / WhatsApp Number",
-                lblEdu: "Academic Qualification & Major",
-                lblReqType: "Application Type",
-                lblExp: "Previous Experience (Volunteering / Health / Training)",
-                btnSubmitVol: "Submit Application",
-                repSub: "Transparency, Accountability & Verification",
-                repTitle: "Reports & Certificate Verification",
-                repDesc: "Trainees and employers can instantly verify certificates issued by YRCS Aden Branch and review periodic reports.",
-                certVerifyTitle: "Online Training Certificate Verification",
-                certVerifySub: "Enter the certificate serial number to verify authenticity with Aden Branch",
-                certVerifyBtn: "Verify Now",
-                certSampleHint: "Sample serials for preview:",
-                r1Tag: "Periodic Reports",
-                r1Title: "Monthly & Annual Achievement Reports",
-                r1Desc: "Summaries of field operations, relief distributions, and healthcare services across Aden districts.",
-                r2Tag: "Metrics & Data",
-                r2Title: "Ambulance & Training Statistics",
-                r2Desc: "24/7 emergency dispatch data, patient transfers, and First Aid training beneficiary figures.",
-                r3Tag: "Awareness",
-                r3Title: "Community Awareness Bulletins",
-                r3Desc: "Practical guides on basic first aid, disease prevention, and household emergency preparedness.",
-                previewBtn: "View Summary",
-                conSub: "Communication & Partnerships",
-                conTitle: "Contact Us",
-                conDesc: "For inquiries, corporate training requests, or humanitarian partnership proposals with Aden Branch.",
-                conInfoTitle: "Official Contact Details",
-                conAddrLbl: "Address",
-                conEmailLbl: "Official Email",
-                conPhoneLbl: "Emergency Operations Phone (Direct Call)",
-                conSocialLbl: "Official Channels",
-                conFormTitle: "Inquiry & Partnership Form",
-                lblConName: "Full Name / Organization",
-                lblConType: "Subject Type",
-                lblConWay: "Contact Method (Phone or Email)",
-                lblConMsg: "Message",
-                btnSendMsg: "Send Message",
-                footerTitle: "Yemen Red Crescent Society – Aden Branch",
-                footerNoticeBold: "Institutional Notice:",
-                footerNoticeText: "This web portal is operationally configured for YRCS Aden Branch, featuring Google Sheets integration, online certificate verification, and one-tap emergency calling upon official number activation."
-            }
-        };
-
-        let currentLang = 'ar';
-        let selectedPrincipleId = 1;
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'ar' ? 'en' : 'ar';
-            const htmlEl = document.documentElement;
-            htmlEl.lang = currentLang;
-            htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-
-            document.getElementById('lang-toggle-label').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
-
-            const dict = I18N[currentLang];
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (dict[key]) {
-                    el.innerHTML = dict[key];
-                }
-            });
-
-            showPrinciple(selectedPrincipleId);
-        }
-
-        function renderPrincipleButtons() {
-            const container = document.getElementById('principles-tabs');
-            container.innerHTML = '';
-
-            principles.forEach(item => {
-                const isSelected = item.id === selectedPrincipleId;
-                const label = currentLang === 'ar' ? `${item.id}. ${item.title}` : `${item.id}. ${item.titleEn}`;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.textContent = label;
-                btn.className = isSelected
-                    ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-yrcs-red text-white shadow-sm transition-all cursor-pointer'
-                    : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-yrcs-slate border border-gray-200 hover:border-yrcs-red hover:text-yrcs-red transition-all cursor-pointer';
-
-                btn.addEventListener('click', () => showPrinciple(item.id));
-                btn.addEventListener('mouseenter', () => showPrinciple(item.id));
-                container.appendChild(btn);
-            });
-        }
-
-        function showPrinciple(id) {
-            selectedPrincipleId = id;
-            const current = principles.find(p => p.id === id);
-            if (!current) return;
-
-            document.getElementById('principle-badge').textContent = current.id;
-            document.getElementById('principle-heading').textContent = currentLang === 'ar' ? current.title : current.titleEn;
-            document.getElementById('principle-summary').textContent = currentLang === 'ar' ? current.desc : current.descEn;
-            renderPrincipleButtons();
-        }
-
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            const openIcon = document.getElementById('menu-icon-open');
-            const closeIcon = document.getElementById('menu-icon-close');
-            menu.classList.toggle('hidden');
-            openIcon.classList.toggle('hidden');
-            closeIcon.classList.toggle('hidden');
-        }
-
-        function openEmergencyModal() {
-            document.getElementById('emergency-modal').classList.remove('hidden');
-        }
-        function closeEmergencyModal() {
-            document.getElementById('emergency-modal').classList.add('hidden');
-        }
-
-        function openReportModal(title, text) {
-            document.getElementById('report-modal-heading').textContent = title;
-            document.getElementById('report-modal-text').textContent = text;
-            document.getElementById('report-modal').classList.remove('hidden');
-        }
-        function closeReportModal() {
-            document.getElementById('report-modal').classList.add('hidden');
-        }
-
-        // إرسال بيانات التطوع إلى Google Sheets (مع حفظ محلي احتياطي وتوليد رقم مرجعي)
-        async function handleVolunteerSubmit(event) {
-            event.preventDefault();
-            const submitBtn = document.getElementById('vol-submit-btn');
-            submitBtn.disabled = true;
-            submitBtn.classList.add('opacity-70');
-
-            const nameAr = document.getElementById('vol-name-ar').value.trim();
-            const reqType = document.getElementById('vol-request-type').value;
-            const randomCode = Math.floor(100000 + Math.random() * 900000);
-            const refNumber = `YRCS-ADN-${randomCode}`;
-
-            const payload = {
-                formType: "volunteer",
-                refNumber: refNumber,
-                timestamp: new Date().toISOString(),
-                name_ar: nameAr,
-                name_en: document.getElementById('vol-name-en').value.trim(),
-                gender: document.getElementById('vol-gender').value,
-                dob: document.getElementById('vol-dob').value,
-                district: document.getElementById('vol-district').value,
-                phone: document.getElementById('vol-phone').value.trim(),
-                education: document.getElementById('vol-education').value.trim(),
-                request_type: reqType,
-                experience: document.getElementById('vol-experience').value.trim()
-            };
-
-            const statusEl = document.getElementById('sheets-delivery-status');
-            const scriptUrl = PORTAL_CONFIG.googleSheetsWebAppUrl.trim();
-
-            if (scriptUrl) {
-                try {
-                    await fetch(scriptUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    statusEl.textContent = "تم إرسال البيانات وحفظها بنجاح في جدول Google Sheets الخاص بالفرع.";
-                } catch (err) {
-                    statusEl.textContent = "تم توليد الرقم المرجعي بنجاح. تعذر الاتصال بالخادم، يرجى التأكد من اتصال الإنترنت.";
-                }
-            } else {
-                statusEl.textContent = "تم توليد الرقم المرجعي بنجاح. لإرسال البيانات تلقائياً إلى Google Sheets، أضف رابط Google Apps Script في متغير PORTAL_CONFIG أعلى الكود.";
-            }
-
-            document.getElementById('conf-name').textContent = nameAr;
-            document.getElementById('conf-type').textContent = reqType;
-            document.getElementById('conf-ref').textContent = refNumber;
-
-            submitBtn.disabled = false;
-            submitBtn.classList.remove('opacity-70');
-            document.getElementById('volunteer-form').classList.add('hidden');
-            document.getElementById('volunteer-confirmation').classList.remove('hidden');
-        }
-
-        function resetVolunteerForm() {
-            document.getElementById('volunteer-form').reset();
-            document.getElementById('volunteer-confirmation').classList.add('hidden');
-            document.getElementById('volunteer-form').classList.remove('hidden');
-        }
-
-        // إرسال استمارة التواصل إلى Google Sheets
-        async function handleContactSubmit(event) {
-            event.preventDefault();
-            const submitBtn = document.getElementById('con-submit-btn');
-            submitBtn.disabled = true;
-            submitBtn.classList.add('opacity-70');
-
-            const payload = {
-                formType: "contact",
-                timestamp: new Date().toISOString(),
-                sender_name: document.getElementById('con-name').value.trim(),
-                contact_type: document.getElementById('con-type').value,
-                contact_info: document.getElementById('con-contact').value.trim(),
-                message: document.getElementById('con-message').value.trim()
-            };
-
-            const statusEl = document.getElementById('con-delivery-status');
-            const scriptUrl = PORTAL_CONFIG.googleSheetsWebAppUrl.trim();
-
-            if (scriptUrl) {
-                try {
-                    await fetch(scriptUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    statusEl.textContent = "تم إرسال رسالتك وحفظها في سجل التواصل الرسمي بـ Google Sheets.";
-                } catch (err) {
-                    statusEl.textContent = "حدث خطأ في الشبكة أثناء الإرسال، يرجى المحاولة مرة أخرى.";
-                }
-            } else {
-                statusEl.textContent = "تم تجهيز الاستمارة بنجاح. لتفعيل الإرسال المباشر إلى Google Sheets، أضف رابط Google Apps Script في إعدادات الكود.";
-            }
-
-            submitBtn.disabled = false;
-            submitBtn.classList.remove('opacity-70');
-            document.getElementById('contact-form').classList.add('hidden');
-            document.getElementById('contact-confirmation').classList.remove('hidden');
-        }
-
-        function resetContactForm() {
-            document.getElementById('contact-form').reset();
-            document.getElementById('contact-confirmation').classList.add('hidden');
-            document.getElementById('contact-form').classList.remove('hidden');
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            initEmergencyPhoneLinks();
-            showPrinciple(1);
-        });
-    </script>
-</body>
-</html>
+            <button type="button" onclick="closeEmergencyModal()" class="w-full bg-yrcs-red hover:bg-yrcs-dark text-white font-bold py-2.5 rounded-xl
