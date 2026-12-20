@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التحقق من الشهادات - الهلال الأحمر اليمني (فرع عدن)</title>
+  <style>
+    :root {
+      --primary: #c62828;
+      --ok: #1b5e20;
+      --warn: #b26a00;
+      --bad: #8e0000;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 14px;
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+    .header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .header h1 { margin: 0 0 6px; font-size: 1.25rem; }
+    .header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .search-box { display: flex; gap: 8px; margin-bottom: 18px; }
+    .search-box input {
+      flex: 1;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    .search-box button {
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status-msg { padding: 12px 14px; border-radius: 10px; font-size: 0.95rem; }
+    .info { background: #eff6ff; color: #1e40af; }
+    .error { background: #fef2f2; color: var(--bad); }
+    .result {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #fafafa;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .badge-ok { background: #e8f5e9; color: var(--ok); }
+    .badge-warn { background: #fff8e1; color: var(--warn); }
+    .badge-bad { background: #ffebee; color: var(--bad); }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.95rem;
+    }
+    .row:last-of-type { border-bottom: 0; }
+    .label { color: var(--muted); }
+    .value { font-weight: 600; text-align: left; }
+    .actions { margin-top: 16px; display: flex; gap: 10px; }
+    .btn-print {
+      padding: 9px 14px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .search-box, .actions { display: none; }
+      .card { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <h1>منصة التحقق من شهادات الإسعافات الأولية</h1>
+        <p>جمعية الهلال الأحمر اليمني – فرع عدن</p>
+      </div>
+
+      <form id="verifyForm" class="search-box">
+        <input
+          id="certInput"
+          type="text"
+          placeholder="أدخل رقم الشهادة (مثال: YRCS-ADEN-2026-001)"
+          autocomplete="off"
+        />
+        <button type="submit">تحقق</button>
+      </form>
+
+      <div id="output" class="status-msg info">أدخل رقم الشهادة أو امسح رمز QR للتحقق.</div>
+    </div>
+  </div>
+
+  <script>
+    // الصق هنا رابط CSV المنشور لتبويب public_verify من Google Sheets
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRuOOIP6eFCotae6aexB0tNaO6FwQpi5MC0tkXUzAyGPTHgRUcQhs_QVZN4sQEx0KTCeCT10MLuDVJM/pub?gid=0&single=true&output=csv";
+
+    const form = document.getElementById("verifyForm");
+    const input = document.getElementById("certInput");
+    const output = document.getElementById("output");
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === "," && !inQuotes) { row.push(cell.trim()); cell = ""; }
+        else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
+          row = []; cell = "";
+        } else { cell += ch; }
+      }
+      if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
+      return rows;
+    }
+
+    function normalizeId(val) {
+      return (val || "").trim().toUpperCase();
+    }
+
+    function escapeHTML(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function statusBadge(status) {
+      const s = (status || "").trim();
+      if (s.includes("سارية") || s.toLowerCase().includes("valid")) {
+        return `<span class="badge badge-ok">شهادة سارية وموثقة</span>`;
+      }
+      if (s.includes("مراجعة") || s.includes("منتهية")) {
+        return `<span class="badge badge-warn">${escapeHTML(s)}</span>`;
+      }
+      return `<span class="badge badge-bad">${escapeHTML(s || "غير سارية")}</span>`;
+    }
+
+    async function verifyCertificate(rawId) {
+      const targetId = normalizeId(rawId);
+      if (!targetId) {
+        output.className = "status-msg info";
+        output.textContent = "يرجى إدخال رقم شهادة صحيح.";
+        return;
+      }
+
+      if (CSV_URL.startsWith("PASTE_")) {
+        output.className = "status-msg error";
+        output.textContent = "لم يتم ضبط رابط CSV الخاص بـ Google Sheets بعد داخل الكود.";
+        return;
+      }
+
+      output.className = "status-msg info";
+      output.textContent = "جاري التحقق من السجل...";
+
+      try {
+        const res = await fetch(`${CSV_URL}${CSV_URL.includes("?") ? "&" : "?"}t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("تعذر الوصول إلى قاعدة البيانات.");
+
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+        if (rows.length < 2) throw new Error("قاعدة البيانات فارغة.");
+
+        const headers = rows[0].map(h => h.trim());
+        const idIdx = headers.findIndex(h => /رقم|id|cert/i.test(h));
+        const colId = idIdx >= 0 ? idIdx : 0;
+
+        const match = rows.slice(1).find(r => normalizeId(r[colId]) === targetId);
+        if (!match) {
+          output.className = "status-msg error";
+          output.textContent = `لم يتم العثور على شهادة بالرقم (${escapeHTML(targetId)}). تأكد من الرقم أو أعد مسح رمز QR.`;
+          return;
+        }
+
+        const record = Object.fromEntries(headers.map((h, i) => [h, match[i] || ""]));
+        const statusVal = record["الحالة"] || record["Status"] || "سارية";
+
+        const fields = [
+          ["رقم الشهادة", record["رقم الشهادة"] || match[0]],
+          ["الاسم الكامل", record["الاسم الكامل"] || match[1]],
+          ["اسم الدورة", record["اسم الدورة"] || match[2]],
+          ["الجهة / المدرسة", record["الجهة/المدرسة"] || record["الجهة"] || match[3]],
+          ["تاريخ الإصدار", record["تاريخ الإصدار"] || match[4]],
+          ["الحالة", statusVal]
+        ];
+
+        output.className = "result";
+        output.innerHTML = `
+          ${statusBadge(statusVal)}
+          ${fields.map(([k, v]) => `
+            <div class="row">
+              <span class="label">${escapeHTML(k)}</span>
+              <span class="value">${escapeHTML(v || "-")}</span>
+            </div>
+          `).join("")}
+          <div class="actions">
+            <button type="button" class="btn-print" onclick="window.print()">طباعة / حفظ PDF</button>
+          </div>
+        `;
+      } catch (err) {
+        output.className = "status-msg error";
+        output.textContent = `حدث خطأ أثناء التحقق: ${escapeHTML(err.message)}`;
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = normalizeId(input.value);
+      const url = new URL(window.location.href);
+      if (val) url.searchParams.set("id", val);
+      history.replaceState(null, "", url.toString());
+      verifyCertificate(val);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialId = params.get("id");
+    if (initialId) {
+      input.value = initialId;
+      verifyCertificate(initialId);
+    }
+  </script>
+</body>
+</html>
