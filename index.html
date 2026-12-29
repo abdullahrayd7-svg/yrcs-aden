@@ -49,6 +49,10 @@
         ::-webkit-scrollbar-track { background: #F3F4F6; }
         ::-webkit-scrollbar-thumb { background: #ED1B24; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #B71C1C; }
+        .yrcs-fb { width: 100%; max-width: 500px; margin: 24px auto; text-align: center; font: inherit; color: inherit; }
+        .yrcs-fb__frame { width: 100%; min-height: 600px; }
+        .yrcs-fb iframe { display: block; margin: 0 auto; border: 0; max-width: 100%; }
+        .yrcs-fb a { display: inline-block; margin-top: 12px; text-decoration: underline; }
     </style>
 </head>
 <body class="bg-white text-yrcs-charcoal antialiased selection:bg-yrcs-red selection:text-white">
@@ -70,8 +74,8 @@
                 <nav class="hidden lg:flex items-center gap-5 text-sm font-bold text-yrcs-slate">
                     <a href="#about" data-i18n="navAbout" class="hover:text-yrcs-red transition-colors py-2">من نحن</a>
                     <a href="#programs" data-i18n="navPrograms" class="hover:text-yrcs-red transition-colors py-2">البرامج والخدمات</a>
+                    <a href="#news" class="hover:text-yrcs-red transition-colors py-2">الأخبار</a>
                     <a href="#volunteering" data-i18n="navVol" class="hover:text-yrcs-red transition-colors py-2">التدريب والتطوع</a>
-                    <a href="#news" data-i18n="navNews" class="hover:text-yrcs-red transition-colors py-2">الأخبار والأنشطة</a>
                     <a href="#reports" data-i18n="navReports" class="hover:text-yrcs-red transition-colors py-2">التقارير والتحقق</a>
                     <a href="#contact" data-i18n="navContact" class="hover:text-yrcs-red transition-colors py-2">تواصل معنا</a>
                 </nav>
@@ -96,8 +100,8 @@
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
             <a href="#about" data-i18n="navAbout" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-bold text-yrcs-slate hover:bg-yrcs-light hover:text-yrcs-red">من نحن</a>
             <a href="#programs" data-i18n="navPrograms" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-bold text-yrcs-slate hover:bg-yrcs-light hover:text-yrcs-red">البرامج والخدمات</a>
+            <a href="#news" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-bold text-yrcs-slate hover:bg-yrcs-light hover:text-yrcs-red">الأخبار</a>
             <a href="#volunteering" data-i18n="navVol" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-bold text-yrcs-slate hover:bg-yrcs-light hover:text-yrcs-red">التدريب والتطوع</a>
-            <a href="#news" data-i18n="navNews" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-bold text-yrcs-slate hover:bg-yrcs-light hover:text-yrcs-red">الأخبار والأنشطة</a>
             <a href="#reports" data-i18n="navReports" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-bold text-yrcs-slate hover:bg-yrcs-light hover:text-yrcs-red">التقارير والتحقق</a>
             <a href="#contact" data-i18n="navContact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-bold text-yrcs-slate hover:bg-yrcs-light hover:text-yrcs-red">تواصل معنا</a>
         </div>
@@ -203,6 +207,44 @@
             </div>
         </div>
     </section>
+    <!-- آخر الأخبار من الصفحة الرسمية على فيسبوك -->
+    <section id="news" class="py-16 sm:py-24 bg-gray-50 border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-yrcs-red font-bold text-sm">آخر المستجدات</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-yrcs-slate mt-1.5 mb-4">الأخبار والأنشطة</h2>
+                <p class="text-gray-600 text-base leading-relaxed">
+                    أحدث منشورات جمعية الهلال الأحمر اليمني – فرع عدن، تُعرض مباشرة من صفحتنا الرسمية على فيسبوك.
+                </p>
+            </div>
+            <div class="max-w-xl mx-auto bg-white rounded-3xl p-3 sm:p-5 border border-gray-200 shadow-sm">
+                <iframe
+                    title="آخر منشورات صفحة الهلال الأحمر اليمني فرع عدن على فيسبوك"
+                    src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100064371082490&amp;tabs=timeline&amp;width=500&amp;height=760&amp;small_header=false&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=true"
+                    width="500"
+                    height="760"
+                    style="width:100%;max-width:500px;border:0;overflow:hidden"
+                    scrolling="no"
+                    frameborder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
+            </div>
+            <div class="text-center mt-6">
+                <a href="https://www.facebook.com/profile.php?id=100064371082490" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-yrcs-red hover:bg-yrcs-dark text-white font-bold px-6 py-3 rounded-xl transition-colors">
+                    تابعونا على فيسبوك
+                </a>
+                <div id="facebook-page-plugin" class="yrcs-fb" dir="rtl">
+                    <div class="yrcs-fb__frame"></div>
+                    <a href="https://www.facebook.com/profile.php?id=100064371082490" target="_blank" rel="noopener noreferrer">
+                        إذا لم تظهر المنشورات، تابعها على صفحتنا في فيسبوك
+                    </a>
+                </div>
+                <p class="text-xs text-gray-500 mt-3">قد يتطلب عرض المنشورات السماح بتحميل محتوى فيسبوك في المتصفح.</p>
+            </div>
+        </div>
+    </section>
     <!-- 5. التدريب والتطوع -->
     <section id="volunteering" class="py-16 sm:py-24 bg-gray-50 border-y border-gray-200">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -214,18 +256,6 @@
             <a href="#contact" class="inline-flex items-center justify-center bg-yrcs-slate hover:bg-slate-800 text-white font-bold px-7 py-3.5 rounded-xl transition-all">
                 تواصل مع مكتب التنسيق
             </a>
-        </div>
-    </section>
-    <!-- الأخبار والأنشطة -->
-    <section id="news" class="scroll-mt-20 py-16 sm:py-24 bg-white">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl sm:text-4xl font-black text-yrcs-slate mb-4">الأخبار والأنشطة</h2>
-            <p class="text-gray-600 leading-relaxed mb-8">تابع أحدث منشورات فرع عدن من صفحته الرسمية على فيسبوك.</p>
-            <div id="fb-timeline" class="w-full max-w-[502px] mx-auto rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-                <iframe title="منشورات صفحة فرع عدن على فيسبوك" class="block mx-auto border-0" width="340" height="600" loading="lazy" allow="encrypted-media; web-share" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100064371082490&amp;tabs=timeline&amp;width=340&amp;height=600&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=false"></iframe>
-            </div>
-            <p class="text-sm text-gray-600 mt-5 mb-3">إذا لم تظهر المنشورات، افتح الصفحة مباشرة.</p>
-            <a href="https://www.facebook.com/profile.php?id=100064371082490" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-yrcs-red hover:bg-yrcs-dark text-white font-bold px-7 py-3.5 rounded-xl">فتح صفحة الفرع في فيسبوك</a>
         </div>
     </section>
     <!-- 6. التقارير والتحقق الإلكتروني المباشر من الشهادات -->
@@ -355,21 +385,6 @@
         }[char]));
       }
 
-      // إضافة فيسبوك لا تغيّر عرضها تلقائياً؛ نضبطه على عرض الحاوية.
-      (function () {
-        const box = document.getElementById("fb-timeline");
-        const frame = box.querySelector("iframe");
-        let timer;
-        function fit() {
-          const width = Math.max(180, Math.min(500, box.clientWidth));
-          if (width === Number(frame.getAttribute("width"))) return;
-          frame.setAttribute("width", width);
-          frame.src = frame.src.replace(/width=\d+/, "width=" + width);
-        }
-        fit();
-        window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(fit, 300); });
-      })();
-
       function toggleMobileMenu() {
         const menu = document.getElementById("mobile-menu");
         const openIcon = document.getElementById("menu-icon-open");
@@ -425,5 +440,6 @@
       });
       tabs.querySelector("button")?.click();
     </script>
+    <script src="./facebook-news.js" defer></script>
 </body>
 </html>
